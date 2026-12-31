@@ -15,7 +15,11 @@ class ArabicUsabilityTest extends TestCase
 {
     use RefreshDatabase;
 
-    protected $seed = true;
+    protected function setUp(): void
+    {
+        parent::setUp();
+        $this->seed();
+    }
 
     private function admin(): static
     {

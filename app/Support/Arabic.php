@@ -12,7 +12,7 @@ class Arabic
 
     public static function fold(string $text): string
     {
-        return strtr($text, self::LETTERS);
+        return strtr(mb_strtolower($text), self::LETTERS);
     }
 
     /** SQL expression that folds a column the same way as fold(). $column must never come from user input. */
@@ -22,7 +22,7 @@ class Arabic
             $column = "REPLACE($column, '$from', '$to')";
         }
 
-        return $column;
+        return "LOWER($column)";
     }
 
     /** LIKE pattern for a folded term, with % and _ treated as ordinary characters (ESCAPE '!'). */

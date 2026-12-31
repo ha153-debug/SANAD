@@ -7,6 +7,7 @@
         'needs'=>'M8 5H5v16h14V5h-3 M9 3h6v4H9z M8 12h8 M8 16h5',
         'aids'=>'M3 8h18v4H3z M5 12v9h14v-9 M12 8v13 M12 8C0 8 8-4 12 8c12 0 4-12 0 0',
         'reports'=>'M3 3v18h18 M8 16v-5 M13 16V5 M18 16V9',
+        'assistant'=>'M4 4h16v12h-9l-5 5v-5H4z M8 10h1 M12 10h1 M16 10h1',
         'logout'=>'M14 4H4v16h10 M10 12h11l-4-4 M21 12l-4 4',
         'calendar'=>'M4 5h16v16H4z M4 10h16 M8 3v4 M16 3v4 M8 14h1 M12 14h1 M16 14h1 M8 17h1 M12 17h1',
         'arrow'=>'M20 12H4l6 6 M4 12l6-6',

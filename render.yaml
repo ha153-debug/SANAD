@@ -1,0 +1,52 @@
+# Render Blueprint: one free web service and one free PostgreSQL database.
+# Values marked "sync: false" are typed in the Render dashboard and never stored in Git.
+databases:
+  - name: sanad-db
+    plan: free
+    region: frankfurt
+    databaseName: sanad
+    user: sanad
+    ipAllowList: [] # reachable from Render services only
+
+services:
+  - type: web
+    name: sanad
+    runtime: docker
+    plan: free
+    region: frankfurt
+    dockerfilePath: ./Dockerfile
+    envVars:
+      - key: APP_NAME
+        value: Sanad
+      - key: APP_ENV
+        value: production
+      - key: APP_DEBUG
+        value: "false"
+      - key: APP_KEY
+        generateValue: true
+      - key: PORT
+        value: "10000"
+      - key: TRUSTED_PROXIES
+        value: "*"
+      - key: LOG_CHANNEL
+        value: stderr
+      - key: LOG_LEVEL
+        value: warning
+      - key: DB_CONNECTION
+        value: pgsql
+      - key: DB_URL
+        fromDatabase:
+          name: sanad-db
+          property: connectionString
+      - key: SESSION_DRIVER
+        value: database
+      - key: CACHE_STORE
+        value: database
+      - key: SANAD_DEMO_DATA
+        value: "true"
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: DEMO_SPONSOR_PASSWORD
+        sync: false

@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AidController;
+use App\Http\Controllers\AssistantController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\NeedController;
 use App\Http\Controllers\OrphanController;
@@ -32,6 +33,10 @@ Route::middleware(['auth', 'auth.session', Role::class.':admin'])->group(functio
     Route::resources(['orphans' => OrphanController::class, 'sponsors' => SponsorController::class,
         'sponsorships' => SponsorshipController::class, 'needs' => NeedController::class, 'aids' => AidController::class]);
     Route::get('/reports', [ReportController::class, 'index'])->name('reports');
+    Route::get('/reports/print', [ReportController::class, 'print'])->name('reports.print');
+    Route::get('/reports/export', [ReportController::class, 'export'])->middleware('throttle:20,1')->name('reports.export');
+    Route::get('/assistant', [AssistantController::class, 'index'])->name('assistant');
+    Route::post('/assistant', [AssistantController::class, 'ask'])->middleware('throttle:30,1')->name('assistant.ask');
 });
 Route::prefix('sponsor')->middleware(['auth', 'auth.session', Role::class.':sponsor'])->group(function () {
     Route::get('orphans/{id}', [PortalController::class, 'show'])->whereNumber('id');

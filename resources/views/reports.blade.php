@@ -7,7 +7,10 @@
 @section('content')
     <div class="page-header">
         <h1>التقارير</h1>
-
+        <div class="report-actions">
+            <a class="button secondary" href="{{ route('reports.print', request()->query()) }}">طباعة أو PDF</a>
+            <a class="button" href="{{ route('reports.export', request()->query()) }}">تنزيل Excel</a>
+        </div>
     </div>
 
     @include('partials.messages')
@@ -16,7 +19,7 @@
             <label>نوع التقرير
                 <select name="report_type">
                     <option value="">كل التقارير</option>
-                    @foreach(['orphans'=>'الأيتام','sponsors'=>'الكفلاء','sponsorships'=>'الكفالات','needs'=>'الاحتياجات','aids'=>'المساعدات'] as $key=>$title)
+                    @foreach(\App\Support\ReportTable::TITLES as $key=>$title)
                         <option value="{{ $key }}" @selected(request('report_type')==$key)>{{ $title }}</option>
                     @endforeach
                 </select>
@@ -24,7 +27,7 @@
             <label>الحالة
                 <select name="report_status">
                     <option value="">كل الحالات</option>
-                    @foreach(['active'=>'نشط أو مفتوح','completed'=>'مكتمل','paused'=>'متوقف أو غير نشط'] as $key=>$title)
+                    @foreach($statuses as $key=>$title)
                         <option value="{{ $key }}" @selected(request('report_status')==$key)>{{ $title }}</option>
                     @endforeach
                 </select>
@@ -102,6 +105,11 @@
             @endforelse
             </tbody>
         </table></div>
+        <p class="totals">
+            @foreach($totals['sponsorships'] as $label => $amount)
+                <span>{{ $label }}: <strong>{{ number_format($amount, 2) }} {{ config('sanad.currency') }}</strong></span>
+            @endforeach
+        </p>
         @include('partials.pages',['rows'=>$reports['sponsorships']])
     </section>
     @endisset
@@ -149,6 +157,11 @@
             @endforelse
             </tbody>
         </table></div>
+        <p class="totals">
+            @foreach($totals['aids'] as $label => $amount)
+                <span>{{ $label }}: <strong>{{ number_format($amount, 2) }} {{ config('sanad.currency') }}</strong></span>
+            @endforeach
+        </p>
         @include('partials.pages',['rows'=>$reports['aids']])
     </section>
     @endisset

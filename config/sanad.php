@@ -2,6 +2,12 @@
 
 return ['currency' => env('SANAD_CURRENCY', 'شيكل'),
     'max_age' => 18,
+    'setup' => [
+        'admin_email' => env('ADMIN_EMAIL'),
+        'admin_password' => env('ADMIN_PASSWORD'),
+        'demo' => env('SANAD_DEMO_DATA', false),
+        'sponsor_password' => env('DEMO_SPONSOR_PASSWORD'),
+    ],
     'orphan_gender' => ['male' => 'ذكر', 'female' => 'أنثى'],
     'orphan_status' => ['active' => 'نشط', 'inactive' => 'غير نشط'],
     'sponsor_status' => ['active' => 'نشط', 'inactive' => 'غير نشط'],
