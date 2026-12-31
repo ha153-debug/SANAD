@@ -39,7 +39,7 @@
             @error('type') <small class="error">{{ $message }}</small> @enderror
         </div>
         <div class="field">
-            <label for="amount">المبلغ</label>
+            <label for="amount">المبلغ ({{ config('sanad.currency') }})</label>
         <input id="amount" name="amount" required type="number" value="{{ old('amount', $sponsorship->amount) }}" step="0.01" min="0.01">
             @error('amount') <small class="error">{{ $message }}</small> @enderror
         </div>

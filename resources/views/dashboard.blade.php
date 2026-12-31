@@ -17,7 +17,7 @@
                             <td><a href="{{ route('aids.show',$aid) }}">{{ $aid->orphan->full_name }}</a></td>
                             <td>{{ config('sanad.aid_type')[$aid->type] ?? $aid->type }}</td>
                             <td><bdi dir="ltr">{{ $aid->aid_date ?? '—' }}</bdi></td>
-                            <td>{{ $aid->value ?? '—' }}</td>
+                            <td>@include('partials.money', ['money' => $aid->value])</td>
                         </tr>
                     @empty
                         <tr><td colspan="4">لم تُسجّل مساعدات بعد</td></tr>

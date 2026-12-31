@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Support\Arabic;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Facades\Validator;
@@ -74,17 +75,20 @@ class DirectoryFilters
 
     private static function search(Builder $query, string $table, string $term): void
     {
-        $pattern = '%'.$term.'%';
-        $name = fn ($user) => $user->where('name', 'like', $pattern);
-        $query->where(function ($group) use ($table, $name, $pattern) {
+        $pattern = Arabic::pattern($term);
+        $like = fn ($builder, string $column, string $boolean = 'and') => $builder
+            ->whereRaw(Arabic::foldColumn($column)." LIKE ? ESCAPE '!'", [$pattern], $boolean);
+        $name = fn ($user) => $like($user, 'name');
+        $query->where(function ($group) use ($table, $name, $like) {
             if ($table === 'orphans') {
-                $group->where('full_name', 'like', $pattern)->orWhere('area', 'like', $pattern);
+                $like($group, 'full_name');
+                $like($group, 'area', 'or');
             } elseif ($table === 'sponsors') {
                 $group->whereHas('user', $name);
             } else {
-                $group->whereHas('orphan', fn ($child) => $child->where('full_name', 'like', $pattern));
+                $group->whereHas('orphan', fn ($child) => $like($child, 'full_name'));
                 match ($table) {
-                    'needs' => $group->orWhere('description', 'like', $pattern),
+                    'needs' => $like($group, 'description', 'or'),
                     'sponsorships' => $group->orWhereHas('sponsor.user', $name),
                     'aids' => $group->orWhereHas('sponsorship.sponsor.user', $name),
                 };

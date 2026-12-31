@@ -45,6 +45,16 @@ class PortalController extends Controller
 
     public function show(string $id)
     {
-        return view('sponsor-portal-orphan-show', ['child' => $this->children()->findOrFail($id, ['id', 'gender', 'birth_date'])]);
+        $child = $this->children()->findOrFail($id, ['id', 'gender', 'birth_date']);
+
+        // Free text (need descriptions, aid notes) is never selected here: it may identify the child.
+        return view('sponsor-portal-orphan-show', [
+            'child' => $child,
+            'sponsorships' => $this->contracts()->where('orphan_id', $child->id)->latest('id')->get(['type', 'amount', 'start_date', 'end_date']),
+            'needs' => Need::where('orphan_id', $child->id)->latest('id')->get(['type', 'priority', 'status', 'reported_at']),
+            'aids' => Aid::where('orphan_id', $child->id)
+                ->whereIn('sponsorship_id', $this->contracts()->where('orphan_id', $child->id)->select('id'))
+                ->latest('id')->get(['type', 'value', 'aid_date']),
+        ]);
     }
 }

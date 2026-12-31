@@ -18,7 +18,7 @@
                 <td>@include('partials.aid-links', ['association' => 'sponsorship'])</td>
                 <td>@include('partials.aid-links', ['association' => 'need'])</td>
                 <td>{{ config('sanad.aid_type')[$aid->type] ?? $aid->type }}</td>
-                <td>{{ $aid->value ?? '—' }}</td>
+                <td>@include('partials.money', ['money' => $aid->value])</td>
                 <td><bdi dir="ltr">{{ $aid->aid_date ?? '—' }}</bdi></td>
                 <td><a href="{{ route('aids.show',$aid) }}">عرض</a>
                 <a href="{{ route('aids.edit',$aid) }}">تعديل</a>

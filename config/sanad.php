@@ -1,6 +1,8 @@
 <?php
 
-return ['orphan_gender' => ['male' => 'ذكر', 'female' => 'أنثى'],
+return ['currency' => env('SANAD_CURRENCY', 'شيكل'),
+    'max_age' => 18,
+    'orphan_gender' => ['male' => 'ذكر', 'female' => 'أنثى'],
     'orphan_status' => ['active' => 'نشط', 'inactive' => 'غير نشط'],
     'sponsor_status' => ['active' => 'نشط', 'inactive' => 'غير نشط'],
     'sponsorship_type' => ['monthly' => 'شهرية', 'one_time' => 'مرة واحدة'],

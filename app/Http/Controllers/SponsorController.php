@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Sponsor;
 use App\Models\User;
+use App\Support\Arabic;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
@@ -38,6 +39,8 @@ class SponsorController extends Controller
 
     public function show(Sponsor $sponsor)
     {
+        $sponsor->load(['user', 'sponsorships' => fn ($query) => $query->with('orphan')->latest('id')]);
+
         return view('sponsor-show', compact('sponsor'));
     }
 
@@ -53,6 +56,7 @@ class SponsorController extends Controller
 
     private function save(Request $request, Sponsor $sponsor)
     {
+        $request->merge(['phone' => Arabic::digits($request->input('phone'))]);
         $data = $request->validate([
             'name' => 'required|string|max:255',
             'email' => ['bail', 'required', 'string', 'max:255', 'email', Rule::unique('users')->ignore($sponsor->user_id)],

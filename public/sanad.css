@@ -236,3 +236,25 @@ aside :focus-visible {outline-color:#ffe2a0}
     .directory button {flex:1}
     .details {overflow-wrap:anywhere}
 }
+
+/* Tables fit their container: long names wrap; dates, amounts, badges and actions stay on one line */
+td {white-space:normal; min-width:4.5rem}
+td:first-child {min-width:0}
+td bdi,td .badge,.money,td:last-child {white-space:nowrap}
+td a {overflow-wrap:break-word}
+@media(min-width:781px) and (max-width:1400px) {
+    .table-container :is(th,td) {padding-inline:9px}
+    .table-container :is(td a,.danger) {padding-inline:6px}
+}
+@media(max-width:780px) {
+    .responsive td {min-width:0}
+    .responsive td:last-child {white-space:normal}
+}
+
+/* Related records inside a details page */
+.related {padding:18px 0; border-bottom:1px solid var(--line)}
+.related h2 {font-size:17px; margin-bottom:8px}
+.related>a,.related>div {display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px 14px; margin:6px 0; padding:9px 12px; border-radius:9px; background:#f5f9f7}
+.related>a:hover {background:var(--mint); text-decoration:none}
+.related .none {color:var(--muted); font-size:15px}
+.details .notice {padding:14px 16px; margin:14px 0; border:0}

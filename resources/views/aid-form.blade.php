@@ -49,7 +49,7 @@
             @error('type') <small class="error">{{ $message }}</small> @enderror
         </div>
         <div class="field">
-            <label for="value">القيمة (مطلوبة للنقدية)</label>
+            <label for="value">القيمة ({{ config('sanad.currency') }}، مطلوبة للنقدية)</label>
         <input id="value" name="value"  type="number" value="{{ old('value', $aid->value) }}" step="0.01" min="0.01">
             @error('value') <small class="error">{{ $message }}</small> @enderror
         </div>

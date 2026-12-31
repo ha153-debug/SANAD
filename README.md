@@ -85,7 +85,7 @@ php artisan serve --host=127.0.0.1 --port=8000
 
 ## الاختبارات والتوثيق
 
-شغّل `php vendor/bin/phpunit --do-not-cache-result` وفق [تعليمات عزل الاختبارات](docs/TESTING_REPORT.md). نجح آخر تشغيل في 25 اختبارًا و777 تحققًا. راجع [تقرير الجودة النهائي](docs/FINAL_QUALITY_REPORT.md) لفحص المتصفح وحدود التغطية.
+شغّل `php vendor/bin/phpunit --do-not-cache-result` وفق [تعليمات عزل الاختبارات](docs/TESTING_REPORT.md). نجح آخر تشغيل في 32 اختبارًا و822 تحققًا. راجع [تقرير الجودة النهائي](docs/FINAL_QUALITY_REPORT.md) لفحص المتصفح وحدود التغطية.
 
 | الملف | الغرض |
 |---|---|

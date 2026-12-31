@@ -12,7 +12,7 @@
         <tr>
             <td><a href="{{ url('/sponsor/orphans/'.$row->orphan_id) }}">OR-{{ $row->orphan_id }}</a></td>
             <td>{{ config('sanad.aid_type')[$row->type] ?? '—' }}</td>
-            <td>{{ $row->value ?? '—' }}</td>
+            <td>@include('partials.money', ['money' => $row->value])</td>
             <td><bdi dir="ltr">{{ $row->aid_date ?? '—' }}</bdi></td>
         </tr>
     @empty

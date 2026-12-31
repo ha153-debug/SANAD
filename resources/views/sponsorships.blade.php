@@ -17,7 +17,7 @@
                 <td>{{ $sponsorship->orphan->full_name }}</td>
                 <td>{{ $sponsorship->sponsor->user->name }}</td>
                 <td>{{ config('sanad.sponsorship_type')[$sponsorship->type] ?? $sponsorship->type }}</td>
-                <td>{{ $sponsorship->amount }}</td>
+                <td>@include('partials.money', ['money' => $sponsorship->amount])</td>
                 <td><bdi dir="ltr">{{ $sponsorship->start_date ?? '—' }}</bdi></td>
                 <td><bdi dir="ltr">{{ $sponsorship->end_date ?? '—' }}</bdi></td>
                 <td><span class="badge {{ $sponsorship->status }}">{{ config('sanad.sponsorship_status')[$sponsorship->status] ?? $sponsorship->status }}</span></td>
