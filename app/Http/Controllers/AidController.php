@@ -13,9 +13,9 @@ class AidController extends Controller
 {
     public function index()
     {
-        $aids = Aid::with(['orphan'])->orderByDesc('id')->paginate(15);
+        [$aids, $search] = DirectoryFilters::results(Aid::with(['orphan', 'need', 'sponsorship.sponsor.user']), 'aids');
 
-        return view('aids', compact('aids'));
+        return view('aids', compact('aids', 'search'));
     }
 
     public function create()

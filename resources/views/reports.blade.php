@@ -45,7 +45,7 @@
                 <tr>
                     <td><a href="{{ route('orphans.show',$row) }}">{{ $row->id }}</a></td>
                     <td>{{ $row->full_name ?? '—' }}</td>
-                    <td>{{ $row->birth_date ?? '—' }}</td>
+                    <td><bdi dir="ltr">{{ $row->birth_date ?? '—' }}</bdi></td>
                     <td>{{ config('sanad.orphan_gender')[$row->gender] ?? $row->gender }}</td>
                     <td>{{ $row->area ?? '—' }}</td>
                     <td><span class="badge {{ $row->status }}">{{ config('sanad.orphan_status')[$row->status] ?? $row->status }}</span></td>
@@ -93,8 +93,8 @@
                     <td>{{ $row->sponsor->user->name ?? '—' }}</td>
                     <td>{{ config('sanad.sponsorship_type')[$row->type] ?? $row->type }}</td>
                     <td>{{ $row->amount ?? '—' }}</td>
-                    <td>{{ $row->start_date ?? '—' }}</td>
-                    <td>{{ $row->end_date ?? '—' }}</td>
+                    <td><bdi dir="ltr">{{ $row->start_date ?? '—' }}</bdi></td>
+                    <td><bdi dir="ltr">{{ $row->end_date ?? '—' }}</bdi></td>
                     <td><span class="badge {{ $row->status }}">{{ config('sanad.sponsorship_status')[$row->status] ?? $row->status }}</span></td>
                 </tr>
             @empty
@@ -118,7 +118,7 @@
                     <td>{{ config('sanad.need_type')[$row->type] ?? $row->type }}</td>
                     <td><span class="badge {{ $row->priority }}">{{ config('sanad.need_priority')[$row->priority] ?? $row->priority }}</span></td>
                     <td><span class="badge {{ $row->status }}">{{ config('sanad.need_status')[$row->status] ?? $row->status }}</span></td>
-                    <td>{{ $row->reported_at ?? '—' }}</td>
+                    <td><bdi dir="ltr">{{ $row->reported_at ?? '—' }}</bdi></td>
                 </tr>
             @empty
                 <tr><td colspan="6">@include('partials.icon',['icon'=>'empty']) لا توجد نتائج تطابق الفلاتر المحددة</td></tr>
@@ -138,11 +138,11 @@
                 <tr>
                     <td><a href="{{ route('aids.show',$row) }}">{{ $row->id }}</a></td>
                     <td>{{ $row->orphan?->full_name ?? '—' }}</td>
-                    <td>{{ $row->sponsorship_id ?? '—' }}</td>
-                    <td>{{ $row->need_id ?? '—' }}</td>
+                    <td>@include('partials.aid-links', ['aid' => $row, 'association' => 'sponsorship'])</td>
+                    <td>@include('partials.aid-links', ['aid' => $row, 'association' => 'need'])</td>
                     <td>{{ config('sanad.aid_type')[$row->type] ?? $row->type }}</td>
                     <td>{{ $row->value ?? '—' }}</td>
-                    <td>{{ $row->aid_date ?? '—' }}</td>
+                    <td><bdi dir="ltr">{{ $row->aid_date ?? '—' }}</bdi></td>
                 </tr>
             @empty
                 <tr><td colspan="7">@include('partials.icon',['icon'=>'empty']) لا توجد نتائج تطابق الفلاتر المحددة</td></tr>

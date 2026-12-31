@@ -13,9 +13,9 @@ class SponsorController extends Controller
 {
     public function index()
     {
-        $sponsors = Sponsor::with(['user'])->orderByDesc('id')->paginate(15);
+        [$sponsors, $search] = DirectoryFilters::results(Sponsor::with(['user']), 'sponsors');
 
-        return view('sponsors', compact('sponsors'));
+        return view('sponsors', compact('sponsors', 'search'));
     }
 
     public function create()

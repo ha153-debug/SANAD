@@ -38,7 +38,9 @@ class PortalController extends Controller
             return view('sponsor-portal-dashboard', compact('counts'));
         }
 
-        return view('sponsor-portal-'.$page, ['rows' => $queries[$page]->orderByDesc('id')->paginate(15)]);
+        [$rows, $search] = DirectoryFilters::results($queries[$page], $page, true);
+
+        return view('sponsor-portal-'.$page, compact('rows', 'search'));
     }
 
     public function show(string $id)

@@ -18,7 +18,7 @@ class ReportController extends Controller
             'sponsors' => Sponsor::with('user'),
             'sponsorships' => Sponsorship::with(['sponsor.user', 'orphan:id,full_name']),
             'needs' => Need::with('orphan:id,full_name'),
-            'aids' => Aid::with('orphan:id,full_name'),
+            'aids' => Aid::with(['orphan:id,full_name', 'need', 'sponsorship.sponsor.user']),
         ];
         $filters = $request->validate([
             'report_type' => 'bail|nullable|string|in:orphans,sponsors,sponsorships,needs,aids',

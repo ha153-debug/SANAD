@@ -23,6 +23,21 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->prependToPriorityList(SubstituteBindings::class, Role::class);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
+        // Keep response headers (including Retry-After) and hide exception details.
+        $exceptions->respond(function ($response, $exception, $request) {
+            $code = $response->getStatusCode();
+            if (in_array($code, [403, 404, 419, 429, 500], true)) {
+                if ($request->expectsJson()) {
+                    $response->setContent(json_encode(['message' => 'تعذّر إتمام الطلب.']));
+                } elseif (config('app.debug') || $code === 500) {
+                    $response->setContent(view("errors.$code")->render());
+                    $response->headers->set('Content-Type', 'text/html; charset=UTF-8');
+                }
+            }
+
+            return $response;
+        });
+
         $exceptions->report(function (QueryException $error) {
             // QueryException messages may include bound personal data.
             Log::error('database.query_failed', ['code' => $error->getCode()]);

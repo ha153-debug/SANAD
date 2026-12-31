@@ -2,7 +2,9 @@
 @section('title','الأيتام')
 @section('content')
 <div class="page-header"><h1>الأيتام</h1><span>عرض فقط</span></div>
-<div class="table-container">
+@include('partials.messages')
+@include('partials.filters', $search)
+<div class="table-container" tabindex="0" role="region" aria-label="جدول النتائج">
 <table>
     <thead><tr><th>رمز اليتيم</th><th>الجنس</th><th>الحالة</th></tr></thead>
     <tbody>
@@ -13,7 +15,7 @@
             <td><span class="badge {{ $row->status }}">{{ config('sanad.orphan_status')[$row->status] ?? '—' }}</span></td>
         </tr>
     @empty
-        <tr><td colspan="3">@include('partials.icon',['icon'=>'empty']) لا توجد سجلات لعرضها حاليًا</td></tr>
+        <tr><td colspan="3">@include('partials.icon',['icon'=>'empty']) {{ $search['filtered'] ? 'لا توجد نتائج مطابقة. جرّب مسح الفلاتر.' : 'لا توجد سجلات لعرضها حاليًا' }}</td></tr>
     @endforelse
     </tbody>
 </table>

@@ -16,7 +16,7 @@
                         <tr>
                             <td><a href="{{ route('aids.show',$aid) }}">{{ $aid->orphan->full_name }}</a></td>
                             <td>{{ config('sanad.aid_type')[$aid->type] ?? $aid->type }}</td>
-                            <td>{{ $aid->aid_date }}</td>
+                            <td><bdi dir="ltr">{{ $aid->aid_date ?? '—' }}</bdi></td>
                             <td>{{ $aid->value ?? '—' }}</td>
                         </tr>
                     @empty

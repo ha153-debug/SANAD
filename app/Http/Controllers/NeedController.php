@@ -10,9 +10,9 @@ class NeedController extends Controller
 {
     public function index()
     {
-        $needs = Need::with(['orphan'])->orderByDesc('id')->paginate(15);
+        [$needs, $search] = DirectoryFilters::results(Need::with(['orphan']), 'needs');
 
-        return view('needs', compact('needs'));
+        return view('needs', compact('needs', 'search'));
     }
 
     public function create()

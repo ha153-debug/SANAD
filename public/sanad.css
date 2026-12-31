@@ -18,7 +18,7 @@ button[hidden],.menu {display:none}
 a {text-decoration:none;color:var(--green);font-weight:600}
 a:hover {color:#092f25;text-decoration:underline}
 a.button:hover,aside a:hover,.stat:hover {text-decoration:none}
-:focus-visible {outline:3px solid #bd8325;outline-offset:3px}
+:focus-visible {outline:3px solid #935e08;outline-offset:3px;scroll-margin-block:88px}
 .skip {position:fixed;top:-100px;right:12px;z-index:10;background:white;padding:10px}
 .skip:focus {top:10px}
 .icon {width:21px;height:21px;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;fill:none;flex:none;vertical-align:middle}
@@ -31,10 +31,10 @@ aside {background:linear-gradient(170deg,#124b3e,#0b372f);color:white;position:f
 .brand {display:flex;gap:10px;align-items:center;font-size:35px;font-weight:800;line-height:1.2}
 .brand small {display:block;font-size:10px;letter-spacing:3px;direction:ltr}
 aside .brand {margin:0 15px 40px}
-aside a,aside button {display:flex;align-items:center;gap:15px;padding:12px 16px;margin:5px 0;border-radius:11px;color:#e1f1e9;background:none;font-weight:500}
+aside a,aside button {display:flex;align-items:center;gap:15px;padding:12px 16px;margin:5px 0;border-radius:11px;color:#f4fff9;background:none;font-weight:500}
 aside button {width:100%;justify-content:start}
 aside a:hover,aside button:hover {background:#ffffff13;color:white}
-aside a[aria-current] {background:#ffffff1e;box-shadow:inset -3px 0 #a5dbbc;color:white;font-weight:700}
+aside a[aria-current="page"] {background:#e7f4ed;box-shadow:inset -4px 0 #83c5a4;color:var(--pine);font-weight:700}
 aside nav a:last-child {margin-bottom:20px}
 aside form {margin-top:auto;border-top:1px solid #ffffff28;padding-top:10px}
 .workspace {margin-inline-start:var(--side)}
@@ -93,10 +93,10 @@ td a:hover,.details>a:hover {background:var(--mint)}
 .danger:hover {background:#9d3034}
 .badge {display:inline-flex;align-items:center;gap:6px;background:#edf1f2;color:#506164;font-size:13px;border-radius:20px;padding:3px 11px;font-weight:600}
 .badge:before {content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
-.active,.completed,.low {background:#e3f5e9;color:#1b6948}
-.pending,.paused,.medium,.open {color:#865508;background:#fff3d8}
-.high {color:#9b392c;background:#fdeae5}
-.in_progress {color:#295987;background:#e6f2ff}
+.badge.active,.badge.completed,.badge.low {background:#e3f5e9;color:#1b6948}
+.badge.pending,.badge.paused,.badge.medium,.badge.open {color:#865508;background:#fff3d8}
+.badge.high {color:#9b392c;background:#fdeae5}
+.badge.in_progress {color:#295987;background:#e6f2ff}
 .pages {justify-content:center;margin-top:20px}
 .pages a {background:white;border:1px solid var(--line);padding:7px 16px;border-radius:9px}
 .filter-grid {grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -113,7 +113,7 @@ td a:hover,.details>a:hover {background:var(--mint)}
 .field,.filter-grid label {min-width:0}
 label {display:block;font-size:15px;font-weight:600}
 .field:has([required]) label:after {content:" *";color:#9a422d}
-input,select,textarea {display:block;width:100%;min-width:0;font-size:16px;font-weight:400;margin-top:7px;background:white;border:1px solid #bccfc6;border-radius:9px;padding:10px 12px;min-height:48px}
+input,select,textarea {display:block;width:100%;min-width:0;font-size:16px;font-weight:400;margin-top:7px;background:white;border:1px solid #788e84;border-radius:9px;padding:10px 12px;min-height:48px}
 textarea {resize:vertical}
 input:focus,select:focus,textarea:focus {outline:3px solid #d3ebdf;border-color:var(--green)}
 .form-card p {padding-top:20px;border-top:1px solid var(--line)}
@@ -199,4 +199,40 @@ input:focus,select:focus,textarea:focus {outline:3px solid #d3ebdf;border-color:
     .stat strong {margin-top:6px}
     .top {gap:6px}
     .login section {padding:18px}
+}
+
+/* Search and accessible result navigation */
+.directory {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));
+    align-items:end;
+    gap:16px;
+    padding:20px;
+    margin-bottom:20px;
+    border:1px solid var(--line);
+    border-radius:16px;
+    background:white;
+}
+.directory label {display:grid; grid-template-columns:minmax(0,1fr); gap:6px; min-width:0; font-weight:600}
+.directory :is(input,select) {width:100%; min-width:0; min-height:46px; font:inherit; font-weight:400}
+.directory input::placeholder {color:#536b63; opacity:1}
+.filter-actions {display:flex; align-items:center; gap:14px; flex-wrap:wrap}
+.filter-actions a,.pages a {display:inline-flex; align-items:center; min-height:44px}
+.table-container:focus-visible {outline-offset:1px}
+.details p,.details a,td a {overflow-wrap:anywhere}
+.details p a {text-decoration:underline; text-underline-offset:4px}
+td a,.danger {min-height:40px; align-items:center}
+td a {white-space:normal; max-width:18rem}
+td:last-child a {white-space:nowrap}
+input:focus-visible,select:focus-visible,textarea:focus-visible {outline-color:var(--green)}
+aside :focus-visible {outline-color:#ffe2a0}
+.error-page {display:grid; place-items:center; min-height:100vh; padding:20px; background:#edf6f1 url('hills.svg') left bottom/ min(70%,720px) auto no-repeat}
+.error-page main {width:min(100%,490px); padding:clamp(24px,5vw,50px); border:1px solid var(--line); border-radius:24px; background:white; text-align:center}
+.error-page .brand {justify-content:center}
+.error-code {font-size:52px; line-height:1.2; font-weight:800; color:var(--green); margin:30px 0 10px}
+.error-page .button {margin-top:12px}
+@media(max-width:590px) {
+    .directory {gap:12px; padding:16px}
+    .directory button {flex:1}
+    .details {overflow-wrap:anywhere}
 }

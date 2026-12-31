@@ -9,9 +9,9 @@ class OrphanController extends Controller
 {
     public function index()
     {
-        $orphans = Orphan::orderByDesc('id')->paginate(15);
+        [$orphans, $search] = DirectoryFilters::results(Orphan::query(), 'orphans');
 
-        return view('orphans', compact('orphans'));
+        return view('orphans', compact('orphans', 'search'));
     }
 
     public function create()
