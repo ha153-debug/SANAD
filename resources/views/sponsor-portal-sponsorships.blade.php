@@ -1,16 +1,25 @@
 @extends('layouts.sponsor')
-
-@section('title', 'كفالاتي')
-
+@section('title','الكفالات')
 @section('content')
-    <div class="page-header"><h1>كفالاتي</h1><span>عرض الكفالات الخاصة بحسابك فقط</span></div>
-    <div class="table-container">
-        <table>
-            <thead><tr><th>رقم الكفالة</th><th>رمز اليتيم</th><th>نوع الكفالة</th><th>المبلغ</th><th>تاريخ البداية</th><th>الحالة</th></tr></thead>
-            <tbody>
-                <tr><td>1</td><td>OR-001</td><td>شهرية</td><td>100</td><td>2026-01-01</td><td>نشطة</td></tr>
-                <tr><td>2</td><td>OR-002</td><td>لمرة واحدة</td><td>250</td><td>2026-02-01</td><td>مكتملة</td></tr>
-            </tbody>
-        </table>
-    </div>
+<div class="page-header"><h1>الكفالات</h1><span>عرض فقط</span></div>
+<div class="table-container">
+<table>
+    <thead><tr><th>رمز اليتيم</th><th>النوع</th><th>المبلغ</th><th>تاريخ البدء</th><th>تاريخ الانتهاء</th><th>الحالة</th></tr></thead>
+    <tbody>
+    @forelse($rows as $row)
+        <tr>
+            <td><a href="{{ url('/sponsor/orphans/'.$row->orphan_id) }}">OR-{{ $row->orphan_id }}</a></td>
+            <td>{{ config('sanad.sponsorship_type')[$row->type] ?? '—' }}</td>
+            <td>{{ $row->amount ?? '—' }}</td>
+            <td>{{ $row->start_date ?? '—' }}</td>
+            <td>{{ $row->end_date ?? '—' }}</td>
+            <td><span class="badge {{ $row->status }}">{{ config('sanad.sponsorship_status')[$row->status] ?? '—' }}</span></td>
+        </tr>
+    @empty
+        <tr><td colspan="6">@include('partials.icon',['icon'=>'empty']) لا توجد سجلات لعرضها حاليًا</td></tr>
+    @endforelse
+    </tbody>
+</table>
+</div>
+@include('partials.pages')
 @endsection

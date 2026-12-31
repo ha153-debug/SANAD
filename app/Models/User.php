@@ -22,7 +22,7 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
-        'role',
+
     ];
 
     /**
@@ -47,6 +47,7 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
     public function sponsor()
     {
         return $this->hasOne(Sponsor::class);

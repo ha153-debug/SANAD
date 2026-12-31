@@ -16,6 +16,17 @@ class Sponsorship extends Model
         'status',
     ];
 
+    public function scopeActive($query)
+    {
+        $today = today()->toDateString();
+
+        return $query->where('status', 'active')
+            ->where('start_date', '<=', $today)
+            ->where(fn ($q) => $q->whereNull('end_date')->orWhere('end_date', '>=', $today))
+            ->whereHas('orphan', fn ($q) => $q->where('status', 'active'))
+            ->whereHas('sponsor', fn ($q) => $q->where('status', 'active'));
+    }
+
     public function sponsor()
     {
         return $this->belongsTo(Sponsor::class);
@@ -28,6 +39,6 @@ class Sponsorship extends Model
 
     public function aids()
     {
-        return $this->hasMany(\App\Models\Aid::class);
+        return $this->hasMany(Aid::class);
     }
 }

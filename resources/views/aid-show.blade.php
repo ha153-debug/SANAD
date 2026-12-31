@@ -1,19 +1,22 @@
 @extends('layouts.app')
-
-@section('title', 'تفاصيل المساعدة')
-
+@section('title','المساعدات')
 @section('content')
+@include('partials.messages')
     <div class="details">
-        <h1>تفاصيل المساعدة</h1>
-        <p><strong>الرقم:</strong> 1</p>
-        <p><strong>النوع:</strong> غذائية</p>
-        <p><strong>القيمة:</strong> 150</p>
-        <p><strong>تاريخ المساعدة:</strong> 2026-01-01</p>
-        <p><strong>الملاحظات:</strong> مساعدة تجريبية مستقلة.</p>
-        <p><strong>رقم اليتيم:</strong> 1 - يتيم تجريبي</p>
-        <p><strong>رقم الكفالة:</strong> بدون ارتباط</p>
-        <p><strong>رقم الاحتياج:</strong> بدون ارتباط</p>
-        <a class="button" href="/aids/1/edit">تعديل المساعدة</a>
-        <a class="button secondary" href="/aids">العودة للقائمة</a>
+        <h1>المساعدات #{{ $aid->id }}</h1>
+        <p><strong>اليتيم</strong> — {{ $aid->orphan->full_name }}</p>
+        <p><strong>الكفالة</strong> — {{ $aid->sponsorship_id ?? '—' }}</p>
+        <p><strong>الاحتياج</strong> — {{ $aid->need_id ?? '—' }}</p>
+        <p><strong>النوع</strong> — {{ config('sanad.aid_type')[$aid->type] ?? $aid->type }}</p>
+        <p><strong>القيمة</strong> — {{ $aid->value }}</p>
+        <p><strong>تاريخ المساعدة</strong> — {{ $aid->aid_date }}</p>
+        <p><strong>ملاحظات</strong> — {{ $aid->notes }}</p>
+        <a href="{{ route('aids.index') }}">العودة للقائمة</a>
+        <a href="{{ route('aids.edit',$aid) }}">تعديل</a>
+<form class="delete" method="post" action="{{ route('aids.destroy',$aid) }}" data-confirm="تأكيد حذف السجل؟">
+    @csrf
+    @method('DELETE')
+    <button class="danger">حذف</button>
+</form>
     </div>
 @endsection

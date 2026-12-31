@@ -1,16 +1,19 @@
 @extends('layouts.app')
-
-@section('title', 'تفاصيل الكفيل')
-
+@section('title','الكفلاء')
 @section('content')
+@include('partials.messages')
     <div class="details">
-        <h1>تفاصيل الكفيل</h1>
-        <p><strong>الرقم:</strong> 1</p>
-        <p><strong>الاسم الكامل:</strong> كفيل تجريبي</p>
-        <p><strong>البريد الإلكتروني:</strong> example@test.com</p>
-        <p><strong>رقم الهاتف:</strong> 0590000000</p>
-        <p><strong>الحالة:</strong> نشط</p>
-        <a class="button" href="/sponsors/1/edit">تعديل البيانات</a>
-        <a class="button secondary" href="/sponsors">العودة للقائمة</a>
+        <h1>الكفلاء #{{ $sponsor->id }}</h1>
+        <p><strong>الاسم</strong> — {{ $sponsor->user?->name }}</p>
+        <p><strong>البريد الإلكتروني</strong> — {{ $sponsor->user?->email }}</p>
+        <p><strong>الهاتف</strong> — {{ $sponsor->phone }}</p>
+        <p><strong>الحالة</strong> — {{ config('sanad.sponsor_status')[$sponsor->status] ?? $sponsor->status }}</p>
+        <a href="{{ route('sponsors.index') }}">العودة للقائمة</a>
+        <a href="{{ route('sponsors.edit',$sponsor) }}">تعديل</a>
+<form class="delete" method="post" action="{{ route('sponsors.destroy',$sponsor) }}" data-confirm="تأكيد حذف السجل وحساب الدخول المرتبط به؟">
+    @csrf
+    @method('DELETE')
+    <button class="danger">حذف</button>
+</form>
     </div>
 @endsection

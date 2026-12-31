@@ -1,59 +1,93 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# سَنَد | SANAD
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+نظام ويب عربي لإدارة كفالات الأيتام والمساعدات في مؤسسة خيرية. يجمع سند ملف اليتيم والكفيل والكفالة والاحتياج والمساعدة، ويتيح للكفيل متابعة ما يخصه عبر بوابة محدودة البيانات.
 
-## About Laravel
+**فريق المشروع الجامعي**
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+Hussein Alastal · Ehab Wadi
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## الأهداف ونطاق العمل
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- تنظيم ملفات الأيتام والكفلاء وتتبّع مدة كل كفالة وحالتها.
+- تسجيل الاحتياجات حسب الأولوية وربط المساعدة بالاحتياج أو الكفالة عند الاقتضاء.
+- تمكين المسؤول من مراجعة الأعداد وأحدث المساعدات والتقارير المفلترة.
+- حماية بيانات الأطفال بعرض رموزهم للكفيل وإخفاء الأسماء وبيانات أولياء الأمور.
 
-## Learning Laravel
+تسجيل المساعدة يوثّق ما قدمته المؤسسة. لا يعالج التطبيق المدفوعات إلكترونيًا. ينشئ المسؤول حساب الكفيل، ولا توجد صفحة تسجيل ذاتي.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+## التقنيات والمتطلبات
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+| المكوّن | ما يستخدمه المشروع |
+|---|---|
+| الخادم | PHP وLaravel 12، وإدارة الحزم عبر Composer |
+| البيانات | Eloquent ORM وMigrations وSeeders. يمكن تشغيل النسخة التجريبية على SQLite أو اختيار MySQL |
+| الواجهة | Blade وCSS وJavaScript وSVG محلية باتجاه RTL |
+| الاختبارات | PHPUnit 11 وSQLite في الذاكرة |
 
-## Laravel Sponsors
+يحدد `composer.json` نطاق PHP ‏`^8.2`، لكن فحص Composer للتبعيات المثبّتة وقت التوثيق يتطلب **PHP 8.4.1 على الأقل**. شُغّلت الاختبارات باستخدام PHP 8.5.12. تحقّق من نسخة PHP في الطرفية وفي خادم الويب، خصوصًا عند استخدام XAMPP. فعّل `pdo_sqlite` للتجربة والاختبارات و`pdo_mysql` إذا اخترت MySQL.
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+## تشغيل نسخة جامعية جديدة
 
-### Premium Partners
+الأوامر التالية لـPowerShell من جذر نسخة كاملة من المشروع تحتوي على `artisan` وملفات القفل. استخدم نسخة منفصلة وقاعدة فارغة. إن كانت لديك نسخة مهيأة ببيانات قائمة، انتقل إلى خطوة التشغيل بعد التحقق من إعداداتها، ولا تُعد توليد مفتاحها أو تعبئة بياناتها.
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+### 1. تثبيت التبعيات وإعداد البيئة
 
-## Contributing
+```powershell
+php -v
+composer install
+composer check-platform-reqs
+if (!(Test-Path .env)) { Copy-Item .env.example .env }
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+اضبط القيم التالية في ملف `.env` المحلي للتجربة. اترك `DB_DATABASE` غير معرّف لاستخدام مسار SQLite الافتراضي، وتأكد من عدم وجود `DB_URL` يتجاوز اختيارك.
 
-## Code of Conduct
+```dotenv
+APP_ENV=local
+APP_URL=http://127.0.0.1:8000
+DB_CONNECTION=sqlite
+SESSION_DRIVER=database
+CACHE_STORE=database
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+### 2. إعداد قاعدة العرض
 
-## Security Vulnerabilities
+إذا اخترت SQLite، أنشئ الملف الفارغ مرة واحدة.
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+```powershell
+if (!(Test-Path database/database.sqlite)) { New-Item -ItemType File database/database.sqlite }
+```
 
-## License
+بديل MySQL يتطلب إنشاء قاعدة فارغة مخصصة للعرض وتشغيل الخدمة وضبط `DB_CONNECTION=mysql` و`DB_HOST` و`DB_PORT` و`DB_DATABASE` و`DB_USERNAME` و`DB_PASSWORD` محليًا. لا تضع بيانات الاتصال في المستودع.
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+نفّذ الأمر الأول فقط إذا كان `APP_KEY` فارغًا في النسخة الجديدة. بعد التأكد من أن الاتصال يشير إلى قاعدة العرض، نفّذ الترحيلات والبذور.
+
+```powershell
+php artisan key:generate
+php artisan migrate
+php artisan db:seed
+```
+
+يعمل `DatabaseSeeder` في بيئتي `local` و`testing` فقط. يضيف حسابين تجريبيين ويتيمين وكفالتين واحتياجين ومساعدتين في القاعدة الفارغة. تبدأ الكفالتان في 1 و15 ديسمبر 2026، فيتأثر ظهورهما بتاريخ الخادم.
+
+### 3. التشغيل والدخول
+
+```powershell
+php artisan serve --host=127.0.0.1 --port=8000
+```
+
+افتح [صفحة الدخول المحلية](http://127.0.0.1:8000/login). يستخدم المسؤول التجريبي `admin@sanad.test` والكفيل `sponsor@sanad.test`. راجع [UserSeeder](database/seeders/UserSeeder.php) محليًا لمعرفة كلمات مرور العرض. تستخدم البذور `firstOrCreate`، فلا يُعاد تعيين كلمة مرور حساب موجود. لا تستخدم حسابات العرض في الإنتاج.
+
+تُحمَّل الواجهة الحالية من `public/` مباشرة. يحتوي المشروع أيضًا على أدوات Vite وملف `package-lock.json`، ولا تحتاج الصفحات الحالية إلى تشغيل خادم Vite. إذا ظهر خطأ متعلق بإصدار PHP فراجع `php -v` و`composer check-platform-reqs`. إذا ظهر خطأ `could not find driver` فتحقق من تعريف PDO النشط في `php --ini` و`php -m`.
+
+## الاختبارات والتوثيق
+
+شغّل `php vendor/bin/phpunit --do-not-cache-result` وفق [تعليمات عزل الاختبارات](docs/TESTING_REPORT.md). آخر تشغيل موثّق نجح في 20 اختبارًا و580 تحققًا.
+
+| الملف | الغرض |
+|---|---|
+| [التوثيق التقني](docs/TECHNICAL_DOCUMENTATION.md) | البنية والبيانات والمسارات والصلاحيات |
+| [دليل المستخدم](docs/USER_MANUAL.md) | خطوات المسؤول والكفيل |
+| [تقرير الاختبارات](docs/TESTING_REPORT.md) | النتائج الفعلية وحدود التغطية |
+| [تقرير الأمان](SECURITY_REPORT.md) | المشكلات والإصلاحات ونتائج التدقيق |
+| [سيناريو العرض](docs/DEMO_SCRIPT.md) | عرض مدته ست دقائق أمام اللجنة |
+| [قائمة النشر](docs/DEPLOYMENT_CHECKLIST.md) | مراجعة التسليم وتجهيز بيئة الإنتاج |

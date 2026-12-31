@@ -1,14 +1,36 @@
 @extends('layouts.app')
-
-@section('title', 'لوحة التحكم')
-
+@section('title','لوحة التحكم')
 @section('content')
-    <h1>لوحة التحكم</h1>
-    <p>مرحبًا بك في نظام إدارة كفالات الأيتام.</p>
-    <div class="card-grid">
-        <div class="card"><h3>عدد الأيتام</h3><h2>2</h2></div>
-        <div class="card"><h3>عدد الكفلاء</h3><h2>1</h2></div>
-        <div class="card"><h3>الكفالات النشطة</h3><h2>1</h2></div>
-        <div class="card"><h3>المساعدات</h3><h2>1</h2></div>
+    @include('partials.overview',['prefix'=>''])
+    <div class="columns">
+        <section class="panel">
+            <div class="section-title">
+                <h2>أحدث المساعدات</h2>
+                <a href="{{ route('aids.index') }}">عرض الكل @include('partials.icon',['icon'=>'arrow'])</a>
+            </div>
+            <div class="table-container">
+                <table>
+                    <thead><tr><th>اليتيم</th><th>نوع المساعدة</th><th>التاريخ</th><th>القيمة</th></tr></thead>
+                    <tbody>
+                    @forelse($recentAids as $aid)
+                        <tr>
+                            <td><a href="{{ route('aids.show',$aid) }}">{{ $aid->orphan->full_name }}</a></td>
+                            <td>{{ config('sanad.aid_type')[$aid->type] ?? $aid->type }}</td>
+                            <td>{{ $aid->aid_date }}</td>
+                            <td>{{ $aid->value ?? '—' }}</td>
+                        </tr>
+                    @empty
+                        <tr><td colspan="4">لم تُسجّل مساعدات بعد</td></tr>
+                    @endforelse
+                    </tbody>
+                </table>
+            </div>
+        </section>
+        <section class="panel shortcuts">
+            <h2>إجراءات سريعة</h2>
+            @foreach(['orphans'=>'إضافة يتيم','sponsors'=>'إضافة كفيل','sponsorships'=>'إنشاء كفالة','aids'=>'تسجيل مساعدة','needs'=>'تسجيل احتياج'] as $key=>$label)
+                <a href="{{ route($key.'.create') }}">@include('partials.icon',['icon'=>'add']) {{ $label }}</a>
+            @endforeach
+        </section>
     </div>
 @endsection

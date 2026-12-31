@@ -1,0 +1,9 @@
+# When XAMPP serves the parent directory, only public/ is web content.
+Options -Indexes
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule !^public(?:/|$) - [F,L,NC]
+</IfModule>
+<IfModule !mod_rewrite.c>
+    Require all denied
+</IfModule>

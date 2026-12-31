@@ -35,3 +35,20 @@
 Homestead.json
 Homestead.yaml
 Thumbs.db
+
+# Local database sidecars, dumps and backups
+*.sqlite-*
+*.sqlite3-*
+*.db-*
+*.sql.gz
+*.sql.zip
+*.dump
+*.bak
+*.pfx
+/.npmrc
+/coverage/
+
+# Accidental empty files in the project root
+/default('sponsor')
+/dropColumn('role')
+/enum('role'

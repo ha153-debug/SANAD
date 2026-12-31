@@ -2,106 +2,154 @@
 
 @section('title', 'التقارير')
 
-@section('styles')
-    <style>
-        .report-links { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
-        .report-links a { background: white; color: #176b52; padding: 9px 13px; border-radius: 6px; text-decoration: none; border: 1px solid #d6e5df; }
-        .report-filter { background: white; padding: 18px; border-radius: 10px; margin-bottom: 24px; box-shadow: 0 3px 10px #00000010; }
-        .filter-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; align-items: end; }
-        .filter-grid label { margin-top: 0; }
-        .report-section { margin-top: 30px; scroll-margin-top: 20px; }
-        .report-section h2 { color: #176b52; font-size: 22px; }
-        .report-summary { color: #666; margin-top: -8px; }
-        @media (max-width: 768px) { .filter-grid { grid-template-columns: 1fr; } .report-links a { flex: 1 1 45%; text-align: center; } }
-    </style>
-@endsection
+
 
 @section('content')
     <div class="page-header">
         <h1>التقارير</h1>
-        <span>عرض التقارير داخل النظام</span>
+
     </div>
 
-    <div class="report-links">
-        <a href="#orphans-report">تقرير الأيتام</a>
-        <a href="#sponsors-report">تقرير الكفلاء</a>
-        <a href="#sponsorships-report">تقرير الكفالات</a>
-        <a href="#needs-report">تقرير الاحتياجات</a>
-        <a href="#aids-report">تقرير المساعدات</a>
-    </div>
-
-    <div class="card-grid">
-        <div class="card"><h3>الأيتام</h3><h2>2</h2></div>
-        <div class="card"><h3>الكفلاء</h3><h2>1</h2></div>
-        <div class="card"><h3>الكفالات النشطة</h3><h2>1</h2></div>
-        <div class="card"><h3>الاحتياجات المفتوحة</h3><h2>1</h2></div>
-        <div class="card"><h3>المساعدات</h3><h2>1</h2></div>
-    </div>
-
-    <div class="report-filter">
-        <h2>فلاتر التقارير</h2>
+    @include('partials.messages')
+    <form class="report-filter" method="get" action="{{ url('/reports') }}">
         <div class="filter-grid">
-            <div>
-                <label for="report_type">نوع التقرير</label>
-                <select id="report_type" name="report_type">
-                    <option>كل التقارير</option>
-                    <option>الأيتام</option>
-                    <option>الكفلاء</option>
-                    <option>الكفالات</option>
-                    <option>الاحتياجات</option>
-                    <option>المساعدات</option>
+            <label>نوع التقرير
+                <select name="report_type">
+                    <option value="">كل التقارير</option>
+                    @foreach(['orphans'=>'الأيتام','sponsors'=>'الكفلاء','sponsorships'=>'الكفالات','needs'=>'الاحتياجات','aids'=>'المساعدات'] as $key=>$title)
+                        <option value="{{ $key }}" @selected(request('report_type')==$key)>{{ $title }}</option>
+                    @endforeach
                 </select>
-            </div>
-            <div>
-                <label for="report_status">الحالة</label>
-                <select id="report_status" name="report_status">
-                    <option>كل الحالات</option>
-                    <option>نشط / مفتوح</option>
-                    <option>مكتمل</option>
-                    <option>متوقف</option>
+            </label>
+            <label>الحالة
+                <select name="report_status">
+                    <option value="">كل الحالات</option>
+                    @foreach(['active'=>'نشط أو مفتوح','completed'=>'مكتمل','paused'=>'متوقف أو غير نشط'] as $key=>$title)
+                        <option value="{{ $key }}" @selected(request('report_status')==$key)>{{ $title }}</option>
+                    @endforeach
                 </select>
-            </div>
-            <div>
-                <label for="from_date">من تاريخ</label>
-                <input id="from_date" type="date" name="from_date">
-            </div>
-            <div>
-                <label for="to_date">إلى تاريخ</label>
-                <input id="to_date" type="date" name="to_date">
-            </div>
+            </label>
+            <label>من تاريخ الإدخال<input name="from_date" type="date" value="{{ request('from_date') }}"></label>
+            <label>إلى تاريخ الإدخال<input name="to_date" type="date" value="{{ request('to_date') }}"></label>
         </div>
-        <br>
-        <button type="button" disabled>تطبيق الفلاتر</button>
-        <small>الفلاتر جاهزة للتفعيل عند ربط قاعدة البيانات.</small>
-    </div>
-
-    <section id="orphans-report" class="report-section">
-        <h2>تقرير الأيتام</h2>
-        <p class="report-summary">إجمالي الأيتام: 2 | الأيتام النشطون: 2</p>
-        <div class="table-container"><table><thead><tr><th>الرقم</th><th>تاريخ الميلاد</th><th>الجنس</th><th>المنطقة</th><th>الحالة</th></tr></thead><tbody><tr><td>1</td><td>2016-05-12</td><td>ذكر</td><td>منطقة تجريبية</td><td>نشط</td></tr></tbody></table></div>
+        <p>لا ينطبق فلتر الحالة على المساعدات.</p>
+        <button>تطبيق الفلاتر</button> <a href="{{ url('/reports') }}">مسح الفلاتر</a>
+    </form>
+    @isset($reports['orphans'])
+    <section class="report-section">
+        <h2>تقرير الأيتام ({{ $reports['orphans']->total() }})</h2>
+        <div class="table-container"><table>
+            <thead><tr><th>الرقم</th><th>الاسم الكامل</th><th>تاريخ الميلاد</th><th>الجنس</th><th>المنطقة</th><th>الحالة</th></tr></thead>
+            <tbody>
+            @forelse($reports['orphans'] as $row)
+                <tr>
+                    <td><a href="{{ route('orphans.show',$row) }}">{{ $row->id }}</a></td>
+                    <td>{{ $row->full_name ?? '—' }}</td>
+                    <td>{{ $row->birth_date ?? '—' }}</td>
+                    <td>{{ config('sanad.orphan_gender')[$row->gender] ?? $row->gender }}</td>
+                    <td>{{ $row->area ?? '—' }}</td>
+                    <td><span class="badge {{ $row->status }}">{{ config('sanad.orphan_status')[$row->status] ?? $row->status }}</span></td>
+                </tr>
+            @empty
+                <tr><td colspan="6">@include('partials.icon',['icon'=>'empty']) لا توجد نتائج تطابق الفلاتر المحددة</td></tr>
+            @endforelse
+            </tbody>
+        </table></div>
+        @include('partials.pages',['rows'=>$reports['orphans']])
     </section>
-
-    <section id="sponsors-report" class="report-section">
-        <h2>تقرير الكفلاء</h2>
-        <p class="report-summary">إجمالي الكفلاء: 1 | الكفلاء النشطون: 1</p>
-        <div class="table-container"><table><thead><tr><th>الرقم</th><th>اسم الكفيل</th><th>البريد الإلكتروني</th><th>الهاتف</th><th>الحالة</th></tr></thead><tbody><tr><td>1</td><td>كفيل تجريبي</td><td>example@test.com</td><td>0590000000</td><td>نشط</td></tr></tbody></table></div>
+    @endisset
+    @isset($reports['sponsors'])
+    <section class="report-section">
+        <h2>تقرير الكفلاء ({{ $reports['sponsors']->total() }})</h2>
+        <div class="table-container"><table>
+            <thead><tr><th>الرقم</th><th>الاسم</th><th>البريد الإلكتروني</th><th>الهاتف</th><th>الحالة</th></tr></thead>
+            <tbody>
+            @forelse($reports['sponsors'] as $row)
+                <tr>
+                    <td><a href="{{ route('sponsors.show',$row) }}">{{ $row->id }}</a></td>
+                    <td>{{ $row->user->name ?? '—' }}</td>
+                    <td>{{ $row->user->email ?? '—' }}</td>
+                    <td>{{ $row->phone ?? '—' }}</td>
+                    <td><span class="badge {{ $row->status }}">{{ config('sanad.sponsor_status')[$row->status] ?? $row->status }}</span></td>
+                </tr>
+            @empty
+                <tr><td colspan="5">@include('partials.icon',['icon'=>'empty']) لا توجد نتائج تطابق الفلاتر المحددة</td></tr>
+            @endforelse
+            </tbody>
+        </table></div>
+        @include('partials.pages',['rows'=>$reports['sponsors']])
     </section>
-
-    <section id="sponsorships-report" class="report-section">
-        <h2>تقرير الكفالات</h2>
-        <p class="report-summary">إجمالي الكفالات: 2 | الكفالات النشطة: 1</p>
-        <div class="table-container"><table><thead><tr><th>الرقم</th><th>اليتيم</th><th>الكفيل</th><th>النوع</th><th>المبلغ</th><th>الحالة</th></tr></thead><tbody><tr><td>1</td><td>OR-001</td><td>كفيل تجريبي</td><td>شهرية</td><td>100</td><td>نشطة</td></tr><tr><td>2</td><td>OR-002</td><td>كفيل تجريبي</td><td>لمرة واحدة</td><td>250</td><td>مكتملة</td></tr></tbody></table></div>
+    @endisset
+    @isset($reports['sponsorships'])
+    <section class="report-section">
+        <h2>تقرير الكفالات ({{ $reports['sponsorships']->total() }})</h2>
+        <div class="table-container"><table>
+            <thead><tr><th>الرقم</th><th>اليتيم</th><th>الكفيل</th><th>النوع</th><th>المبلغ</th><th>تاريخ البدء</th><th>تاريخ الانتهاء</th><th>الحالة</th></tr></thead>
+            <tbody>
+            @forelse($reports['sponsorships'] as $row)
+                <tr>
+                    <td><a href="{{ route('sponsorships.show',$row) }}">{{ $row->id }}</a></td>
+                    <td>{{ $row->orphan?->full_name ?? '—' }}</td>
+                    <td>{{ $row->sponsor->user->name ?? '—' }}</td>
+                    <td>{{ config('sanad.sponsorship_type')[$row->type] ?? $row->type }}</td>
+                    <td>{{ $row->amount ?? '—' }}</td>
+                    <td>{{ $row->start_date ?? '—' }}</td>
+                    <td>{{ $row->end_date ?? '—' }}</td>
+                    <td><span class="badge {{ $row->status }}">{{ config('sanad.sponsorship_status')[$row->status] ?? $row->status }}</span></td>
+                </tr>
+            @empty
+                <tr><td colspan="8">@include('partials.icon',['icon'=>'empty']) لا توجد نتائج تطابق الفلاتر المحددة</td></tr>
+            @endforelse
+            </tbody>
+        </table></div>
+        @include('partials.pages',['rows'=>$reports['sponsorships']])
     </section>
-
-    <section id="needs-report" class="report-section">
-        <h2>تقرير الاحتياجات</h2>
-        <p class="report-summary">إجمالي الاحتياجات: 1 | الاحتياجات المفتوحة: 1</p>
-        <div class="table-container"><table><thead><tr><th>الرقم</th><th>رقم اليتيم</th><th>النوع</th><th>الأولوية</th><th>الحالة</th><th>تاريخ التبليغ</th></tr></thead><tbody><tr><td>1</td><td>1</td><td>تعليمي</td><td>عالية</td><td>مفتوح</td><td>2026-01-01</td></tr></tbody></table></div>
+    @endisset
+    @isset($reports['needs'])
+    <section class="report-section">
+        <h2>تقرير الاحتياجات ({{ $reports['needs']->total() }})</h2>
+        <div class="table-container"><table>
+            <thead><tr><th>الرقم</th><th>اليتيم</th><th>النوع</th><th>الأولوية</th><th>الحالة</th><th>تاريخ التبليغ</th></tr></thead>
+            <tbody>
+            @forelse($reports['needs'] as $row)
+                <tr>
+                    <td><a href="{{ route('needs.show',$row) }}">{{ $row->id }}</a></td>
+                    <td>{{ $row->orphan?->full_name ?? '—' }}</td>
+                    <td>{{ config('sanad.need_type')[$row->type] ?? $row->type }}</td>
+                    <td><span class="badge {{ $row->priority }}">{{ config('sanad.need_priority')[$row->priority] ?? $row->priority }}</span></td>
+                    <td><span class="badge {{ $row->status }}">{{ config('sanad.need_status')[$row->status] ?? $row->status }}</span></td>
+                    <td>{{ $row->reported_at ?? '—' }}</td>
+                </tr>
+            @empty
+                <tr><td colspan="6">@include('partials.icon',['icon'=>'empty']) لا توجد نتائج تطابق الفلاتر المحددة</td></tr>
+            @endforelse
+            </tbody>
+        </table></div>
+        @include('partials.pages',['rows'=>$reports['needs']])
     </section>
-
-    <section id="aids-report" class="report-section">
-        <h2>تقرير المساعدات</h2>
-        <p class="report-summary">إجمالي المساعدات: 1 | قيمة المساعدات التجريبية: 150</p>
-        <div class="table-container"><table><thead><tr><th>الرقم</th><th>النوع</th><th>القيمة</th><th>تاريخ المساعدة</th><th>رقم اليتيم</th><th>الارتباط</th></tr></thead><tbody><tr><td>1</td><td>غذائية</td><td>150</td><td>2026-01-01</td><td>1</td><td>مستقلة</td></tr></tbody></table></div>
+    @endisset
+    @isset($reports['aids'])
+    <section class="report-section">
+        <h2>تقرير المساعدات ({{ $reports['aids']->total() }})</h2>
+        <div class="table-container"><table>
+            <thead><tr><th>الرقم</th><th>اليتيم</th><th>الكفالة</th><th>الاحتياج</th><th>النوع</th><th>القيمة</th><th>تاريخ المساعدة</th></tr></thead>
+            <tbody>
+            @forelse($reports['aids'] as $row)
+                <tr>
+                    <td><a href="{{ route('aids.show',$row) }}">{{ $row->id }}</a></td>
+                    <td>{{ $row->orphan?->full_name ?? '—' }}</td>
+                    <td>{{ $row->sponsorship_id ?? '—' }}</td>
+                    <td>{{ $row->need_id ?? '—' }}</td>
+                    <td>{{ config('sanad.aid_type')[$row->type] ?? $row->type }}</td>
+                    <td>{{ $row->value ?? '—' }}</td>
+                    <td>{{ $row->aid_date ?? '—' }}</td>
+                </tr>
+            @empty
+                <tr><td colspan="7">@include('partials.icon',['icon'=>'empty']) لا توجد نتائج تطابق الفلاتر المحددة</td></tr>
+            @endforelse
+            </tbody>
+        </table></div>
+        @include('partials.pages',['rows'=>$reports['aids']])
     </section>
+    @endisset
 @endsection

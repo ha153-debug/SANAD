@@ -39,7 +39,7 @@ return [
     |
     */
 
-    'debug' => (bool) env('APP_DEBUG', false),
+    'debug' => env('APP_ENV', 'production') === 'local' && (bool) env('APP_DEBUG', false) && (bool) env('SANAD_LOCAL_DEBUG', false),
 
     /*
     |--------------------------------------------------------------------------

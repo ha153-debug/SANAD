@@ -10,6 +10,8 @@ class Aid extends Model
 {
     use HasFactory;
 
+    protected $fillable = ['orphan_id', 'sponsorship_id', 'need_id', 'type', 'value', 'aid_date', 'notes'];
+
     public function orphan(): BelongsTo
     {
         return $this->belongsTo(Orphan::class);
@@ -19,8 +21,9 @@ class Aid extends Model
     {
         return $this->belongsTo(Sponsorship::class);
     }
+
     public function need()
-{
-    return $this->belongsTo(Need::class);
-}
+    {
+        return $this->belongsTo(Need::class);
+    }
 }

@@ -1,13 +1,23 @@
 @extends('layouts.sponsor')
-
-@section('title', 'مساعدات الأيتام')
-
+@section('title','المساعدات')
 @section('content')
-    <div class="page-header"><h1>المساعدات المرتبطة بالأيتام</h1><span>عرض فقط</span></div>
-    <div class="table-container">
-        <table>
-            <thead><tr><th>رمز اليتيم</th><th>نوع المساعدة</th><th>القيمة</th><th>تاريخ المساعدة</th><th>الارتباط</th></tr></thead>
-            <tbody><tr><td>OR-001</td><td>غذائية</td><td>150</td><td>2026-01-01</td><td>مستقلة</td></tr></tbody>
-        </table>
-    </div>
+<div class="page-header"><h1>المساعدات</h1><span>عرض فقط</span></div>
+<div class="table-container">
+<table>
+    <thead><tr><th>رمز اليتيم</th><th>النوع</th><th>القيمة</th><th>تاريخ المساعدة</th></tr></thead>
+    <tbody>
+    @forelse($rows as $row)
+        <tr>
+            <td><a href="{{ url('/sponsor/orphans/'.$row->orphan_id) }}">OR-{{ $row->orphan_id }}</a></td>
+            <td>{{ config('sanad.aid_type')[$row->type] ?? '—' }}</td>
+            <td>{{ $row->value ?? '—' }}</td>
+            <td>{{ $row->aid_date ?? '—' }}</td>
+        </tr>
+    @empty
+        <tr><td colspan="4">@include('partials.icon',['icon'=>'empty']) لا توجد سجلات لعرضها حاليًا</td></tr>
+    @endforelse
+    </tbody>
+</table>
+</div>
+@include('partials.pages')
 @endsection
